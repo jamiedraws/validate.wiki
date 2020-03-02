@@ -100,6 +100,13 @@ validate.form({
 });
 ```
 
+| Property     | Description                                                                             | Example                                  |
+| ------------ | --------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `select`      | This method takes in a `string` argument, representing the fieldset name from the JSON data structure and returns the array associated with the fieldset or returns itself, the form object. An optional callback function can be defined where each object, named as `field` can be accessed to perform validation logic.                      | `form.select("sign-up", function (field) {})`       |
+| `from`       | This method takes in a `string` argument, representing the fieldset from the JSON data structure and returns a single object that is associated with the field id, after invoking `select` with the field id as the argument, or returns itself, the form object. An optional callback function can be defined where `field` can be accessed to perform specific validation logic.               | `form.select("FirstName").from("sign-up", function (field) {})` |
+| `compare` | This method takes two form control elements as separate arguments and an optional callback function where the author can define the comparison rule. | `form.compare(element1, element2, callback)`                      |
+| `onSubmit` | This method attaches the `submit` event listener and invokes a custom callback function. | `form.onSubmit(callback)`                      |
+
 ## validate.field
 The `validate.field` interface method applies an object of author-defined properties and methods to the individual field object where it can be accessed in the `validate.rules` interface's callback function.
 
@@ -130,3 +137,11 @@ validate.field({
     }
 });
 ```
+
+| Property     | Description                                                                             | Example                                  |
+| ------------ | --------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `on`      | This method takes in a `string` argument, representing the event listener name and a callback function to invoke. This method also invokes it's sibling method `clearMessage` first, then the callback next, and finally the sibling method `postMessage`.                     | `field.on("blur", function (field) {})`       |
+| `clearMessage`       | This method removes the `form__error` CSS class from the current input and sets the custom validity message to a blank `string`.               | `field.clearMessage()` |
+| `postMessage` | This method determines if the current input element's validity state is invalid before adding the `form__error` CSS class along with setting an `aria-label` attribute's value to the validation message and setting the element from the `message` object's text content to the validation message. | `field.postMessage()`                      |
+| `isInvalid` | This method checks the current input elements pattern mismatch value and then sets the custom validity message to a `response` string parameter. | `field.isInvalid(field.message.invalid)`                      |
+| `matches` | This method takes in a `field` object and checks it's value against the current input element's value for strict equality. If the condition fails, the current input element's validity message is set to a `response` string parameter. If the condition passes, both the current input element and the field element's will invoke the `clearMessage` method. | `field.matches(field1, response)`                      |
